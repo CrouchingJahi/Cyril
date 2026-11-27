@@ -1,13 +1,16 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import { VaultContext } from '@/context/VaultContext'
 import AccountSelector from '@/forms/AccountSelector'
 import TransactionMatcher from '@/transactionCategories/TransactionMatcher'
+import { formPhases } from './Upload'
 
 const matcherOptions = {
   manualMatch: 'useManualMatcher',
   autoMatch: 'useAutoMatcher',
 }
 
-export default function UploadManualForm ({ userAccounts, setUserAccounts, categories, stringMatchers, setFormPhase }) {
+export default function UploadManualForm ({ setFormPhase }) {
+  const { categories, stringMatchers } = useContext(VaultContext)
   const defaultMatcherOption = stringMatchers.length > 0 ? matcherOptions.autoMatch : matcherOptions.manualMatch
   const [txnName, setTxnName] = useState('')
   const [selectedAccountId, setSelectedAccountId] = useState('')
@@ -34,7 +37,7 @@ export default function UploadManualForm ({ userAccounts, setUserAccounts, categ
 
   return <form onSubmit={submitManual}>
     <div className="grid cols-2">
-      <AccountSelector name="accountId" accounts={userAccounts} setAccounts={setUserAccounts} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} />
+      <AccountSelector name="accountId" selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} />
       <fieldset>
         <label>Date:</label>
         <input name="txnDate" type="date" />

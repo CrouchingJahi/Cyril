@@ -11,7 +11,7 @@ import Modal from '@/ui/Modal'
  */
 export default function TransactionFiler ({ transactionDataToCategorize, removeTransactionFn }) {
   const {
-    categories, updateCategories,
+    categories,
     accounts, addUserAccount,
     stringMatchers, addStringMatcher,
     transactions, addTransaction,
@@ -120,7 +120,6 @@ export default function TransactionFiler ({ transactionDataToCategorize, removeT
         <TransactionToCategorize key={txnIndex}
           transaction={thisTxn}
           categories={categories}
-          updateCategories={updateCategories}
           selectedCategory={selectedCategories[txnIndex]}
           selectFn={setSelectedCategoryAtIndex(txnIndex)}
           autoMatch={autoMatch}
@@ -151,7 +150,7 @@ function EditableField ({fieldName, type = 'text', transaction, modifiedFields, 
   }</>
 }
 
-function TransactionToCategorize ({transaction, categories, updateCategories, selectedCategory, selectFn, autoMatch}) {
+function TransactionToCategorize ({transaction, categories, selectedCategory, selectFn, autoMatch}) {
   const selectedCategoryObj = selectedCategory ? categories.find(cat => cat.id == selectedCategory) : null
   
   const addCategoryModalRef = useRef()
@@ -226,7 +225,7 @@ function TransactionToCategorize ({transaction, categories, updateCategories, se
       </fieldset>
       { selectedCategoryObj && <RegexMatcherInput txnName={modifiedFields.name || transaction.name} prefill={autoMatch?.pattern} /> }
     </div>
-    <AddCategoryModal modalRef={addCategoryModalRef} activeCategory={selectedCategoryObj} updateCategories={updateCategories} />
+    <AddCategoryModal modalRef={addCategoryModalRef} activeCategory={selectedCategoryObj} />
   </div>
 }
 

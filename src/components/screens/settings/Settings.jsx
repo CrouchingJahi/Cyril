@@ -22,24 +22,21 @@ import TransactionOptions from './TransactionOptions'
  */
 export default function SettingsScreen () {
   const {
-    categories, updateCategories,
-    accounts, updateAccounts,
-    stringMatchers, updateStringMatchers,
+    categories,
+    accounts,
+    stringMatchers,
   } = useContext(VaultContext)
+
+  const loaded = !!accounts && !!categories && !!stringMatchers
 
   return <div id="settings">
     <Header>Settings</Header>
-    { accounts && categories && stringMatchers ?
+    { loaded ?
       <main className="grid cols-2">
         <DataOptions />
-        <AccountOptions
-          accounts={accounts} updateAccounts={updateAccounts}
-        />
+        <AccountOptions />
         {/* <SpendingOptions /> */}
-        <CategoryOptions
-          categories={categories} updateCategories={updateCategories}
-          stringMatchers={stringMatchers} updateStringMatchers={updateStringMatchers}
-        />
+        <CategoryOptions />
         <TransactionOptions />
       </main> :
       <div className="width-l centered">

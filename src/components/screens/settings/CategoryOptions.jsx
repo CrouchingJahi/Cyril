@@ -3,7 +3,8 @@ import { VaultContext } from '@/context/VaultContext'
 import CategoryDisplay from '@/transactionCategories/CategoryDisplay'
 
 // Category picker, then the options that depend on having an active category
-export default function CategoryOptions ({categories, updateCategories, stringMatchers, updateStringMatchers}) {
+export default function CategoryOptions () {
+  const { categories, stringMatchers } = useContext(VaultContext)
   const [activeCategoryId, setActiveCategoryId] = useState(null)
 
   return <>
@@ -89,8 +90,6 @@ export default function CategoryOptions ({categories, updateCategories, stringMa
       addCategory({
         ...formData,
         catAncestry: buildAncestryString(selectedParentId)
-      }).then(res => {
-        updateCategories([...categories, res])
       })
       event.target.reset()
     }
@@ -121,8 +120,6 @@ export default function CategoryOptions ({categories, updateCategories, stringMa
       addStringMatcher({
         ...formData,
         categoryId: activeCategoryId
-      }).then(res => {
-        updateStringMatchers([...stringMatchers, res])
       })
       e.target.reset()
     }

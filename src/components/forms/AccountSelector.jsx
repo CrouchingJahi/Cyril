@@ -10,7 +10,7 @@ import Modal from '@/ui/Modal'
  * 
  * @todo option to select some other account anyway
  */
-export default function AccountSelector ({ name, selectedAccountId, selectAccountId, importingAccount}) {
+export default function AccountSelector ({ name, selectedAccountId, setSelectedAccountId, importingAccount}) {
   const {
     accounts, addUserAccount
   } = useContext(VaultContext)
@@ -32,20 +32,20 @@ export default function AccountSelector ({ name, selectedAccountId, selectAccoun
   }, [selectedAccountId])
 
   function handleAccountSelection (e) {
-    selectAccountId(e.target.value)
+    setSelectedAccountId(e.target.value)
   }
 
   function handleAddAccount (event) {
     event.stopPropagation()
     const formData = Object.fromEntries(new FormData(event.target))
     addUserAccount(formData).then(res => {
-      selectAccountId(res.id)
+      setSelectedAccountId(res.id)
     })
     event.target.reset()
   }
 
   function handleCancelModal () {
-    selectAccountId(accounts[0]?.id || '')
+    setSelectedAccountId(accounts[0]?.id || '')
     newAccountModalRef.current.close()
   }
 

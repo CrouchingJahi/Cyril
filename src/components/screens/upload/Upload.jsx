@@ -5,12 +5,11 @@ import { MessageContext } from '@/context/MessageContext'
 import { VaultContext } from '@/context/VaultContext'
 import { RouteContext, Routes } from '@/router'
 import Link from '@/router/Link'
-
-import UploadManualForm from './UploadManualForm'
 import { Header } from '@/ui/Layout'
 import LoadingIcon from '@/ui/LoadingIcon'
+import UploadManualForm from './UploadManualForm'
 
-const formPhases = {
+export const formPhases = {
   loading: 'loading',
   menu: 'menu',
   uploadFile: 'uploadFile',
@@ -66,10 +65,6 @@ export default function UploadScreen () {
         <UploadFileForm uploadCallback={processFileTransactions} />
        : formPhase === formPhases.uploadManual ?
         <UploadManualForm
-          userAccounts={accounts}
-          updateAccounts={updateAccounts}
-          categories={categories}
-          stringMatchers={stringMatchers}
           setFormPhase={setFormPhase}
         />
        : formPhase === formPhases.success ?
